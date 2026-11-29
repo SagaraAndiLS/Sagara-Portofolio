@@ -5,8 +5,22 @@ import { PROJECTS, PERSONAL } from '../data/portfolio'
 
 const BASE = import.meta.env.BASE_URL
 
+// ══ GAMBAR PRATINJAU PROYEK ══
+// Taruh gambar di folder public/previews/ dengan nama di bawah ini (tanpa ekstensi).
+// Format boleh .png, .jpg, .jpeg, atau .webp. Belum ada gambar = tampil ikon.
+//   match : potongan kata dari judul proyek di src/data/portfolio.js (huruf besar-kecil bebas)
+//   name  : nama file gambar tanpa ekstensi
+const PREVIEWS = [
+  { match: 'Klasifikasi Prediktif', name: 'skripsi' },
+  { match: 'Edukasi Digital', name: 'jurnal-mcnemar' },
+  { match: 'Manufacturing Performance Dashboard', name: 'dashboard-manufacturing' },
+  { match: 'Strategic Manufacturing Dashboard', name: 'dashboard-strategis' },
+]
+const PREVIEW_EXTS = ['png', 'jpg', 'jpeg', 'webp']
+
 const linkKind = (url = '') => {
   if (url.includes('github.com')) return { badge: 'GITHUB', action: 'Buka repository' }
+  if (url.includes('repository.ikopin.ac.id')) return { badge: 'SKRIPSI', action: 'Buka skripsi' }
   if (/drive\.google\.com|\.pdf($|\?)/i.test(url)) return { badge: 'PDF', action: 'Buka PDF' }
   return { badge: 'ARTIKEL', action: 'Buka artikel' }
 }
@@ -14,27 +28,37 @@ const linkKind = (url = '') => {
 // Id file dari tautan Google Drive (…/d/FILE_ID/view atau …?id=FILE_ID)
 const driveId = (url = '') => url.match(/\/d\/([\w-]+)/)?.[1] || url.match(/[?&]id=([\w-]+)/)?.[1] || null
 
-// 1) gambar sendiri di /public/previews  2) thumbnail otomatis halaman pertama PDF di Google Drive
-function previewSrc(project) {
-  if (project.preview) return `${BASE}previews/${project.preview}`
+// Urutan pencarian gambar:
+// 1) project.preview di data (nama file lengkap)  2) daftar PREVIEWS di atas  3) thumbnail PDF Google Drive
+function previewCandidates(project) {
+  const list = []
+  if (project.preview) {
+    list.push(`${BASE}previews/${encodeURI(project.preview)}`)
+  } else {
+    const hit = PREVIEWS.find(({ match }) => project.title.toLowerCase().includes(match.toLowerCase()))
+    if (hit) PREVIEW_EXTS.forEach((ext) => list.push(`${BASE}previews/${hit.name}.${ext}`))
+  }
   const id = driveId(project.link)
-  return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w1000` : null
+  if (id) list.push(`https://drive.google.com/thumbnail?id=${id}&sz=w1000`)
+  return list
 }
 
 function Thumb({ project }) {
-  const [failed, setFailed] = useState(false)
-  const src = previewSrc(project)
+  const candidates = useMemo(() => previewCandidates(project), [project])
+  const [idx, setIdx] = useState(0)
+  const src = candidates[idx] // habis = tampil ikon
   const kind = linkKind(project.link)
 
   const body = (
     <>
-      {src && !failed ? (
+      {src ? (
         <img
+          key={src}
           src={src}
           alt={`Pratinjau ${project.title}`}
           loading="lazy"
           decoding="async"
-          onError={() => setFailed(true)}
+          onError={() => setIdx((i) => i + 1)}
           className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
         />
       ) : (
@@ -50,7 +74,7 @@ function Thumb({ project }) {
     </>
   )
 
-  const cls = 'relative block aspect-[2/1] overflow-hidden bg-ink-700 border-b border-slate-700/30'
+  const cls = 'relative block aspect-[16/9] overflow-hidden bg-ink-700 border-b border-slate-700/30'
   return project.link ? (
     <a href={project.link} target="_blank" rel="noreferrer" className={cls} aria-label={`${kind.action}: ${project.title}`} tabIndex={-1}>
       {body}
