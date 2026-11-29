@@ -34,7 +34,7 @@ const Ac = ({ children }) => <span className="text-accent-400 font-medium">{chil
 const highlights = [
   `S1 Sains Data di Universitas Koperasi Indonesia (IKOPIN), IPK ${edu.gpa || '3.61'}`,
   'Magang di PT UTC Aerospace Systems, menganalisis 266 ribu baris data produksi',
-  'Sertifikasi Microsoft Excel (Expert) dan SAP Analytics Cloud, serta 2 publikasi jurnal ilmiah',
+  'Sertifikasi Microsoft Excel (Expert) dan SAP Analytics Cloud, serta 1 publikasi jurnal ilmiah',
   'Terbuka untuk magang dan posisi entry-level Data Analyst',
 ]
 
