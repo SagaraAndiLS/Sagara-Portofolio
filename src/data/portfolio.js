@@ -206,20 +206,23 @@ export const PROFESSIONAL_EXPERIENCE = [
 
 export const PROJECTS = [
   {
+    title: 'Klasifikasi Prediktif Efisiensi Waktu Operasi Menggunakan Random Forest dan Decision Tree (Skripsi)',
+    description: `Skripsi yang mengklasifikasikan Status Efisiensi (Favorable atau Unfavorable) dari selisih Actual Hours dan Standard Hours pada data modul SAP Production Planning, lalu membandingkan performa Decision Tree dan Random Forest.`,
+    context: `Selisih Actual Hours dan Standard Hours menjadi indikator utama kinerja operasional manufaktur. Penelitian ini mengklasifikasikan Status Efisiensi pada data modul Production Planning SAP milik PT XYZ.`,
+    approach: `Mengikuti kerangka CRISP-DM. Data dibersihkan dan diagregasi dari 266.751 baris mentah menjadi 57.519 unit analisis (kombinasi Order dan Work Center), dibagi 80% data latih dan 20% data uji secara stratified, lalu kedua model dioptimasi dengan grid search dan 5-fold cross-validation.`,
+    result: `Decision Tree dipilih sebagai model terbaik dengan accuracy 99,40%, recall 98,98%, dan F1-Score 99,20% (Random Forest: accuracy 98,88%, AUC-ROC 99,93%). Direct Labor (54,42%) dan Standard Hours (42,62%) menjadi faktor paling berpengaruh.`,
+    tech: ['Random Forest', 'Decision Tree', 'CRISP-DM', 'SAP PP', 'Grid Search'],
+    icon: '🌳',
+    status: 'Selesai',
+    link: 'http://repository.ikopin.ac.id/2892/',
+  },
+  {
     title: 'Analisis Efektivitas Edukasi Digital dalam Meningkatkan Kesadaran Jejak Digital (Uji McNemar)',
     description: `Riset tindakan pada siswa SMPN 3 Pamulihan untuk mengukur peningkatan kesadaran jejak digital sebelum dan sesudah intervensi edukasi menggunakan metode statistik non-parametrik Uji McNemar`,
     tech: ['Python', 'Pandas', 'SciPy', 'Uji McNemar', 'Google Colab'],
     icon: '👥',
     status: 'Selesai',
     link: 'https://journal2.ikopin.ac.id/index.php/dataenthusiast/article/view/14',
-  },
-  {
-    title: 'Analisis Regresi Linear Berganda Hubungan Pekerjaan & Kualitas Tidur Terhadap Kesehatan',
-    description: `Studi pemodelan statistik kuantitatif untuk mengidentifikasi variabel hubungan antara beban kerja, durasi, serta kualitas tidur terhadap tingkat kesehatan tubuh.`,
-    tech: ['Python', 'Statsmodels', 'Scikit-Learn', 'Matplotlib', 'Microsoft Excel'],
-    icon: '⚙️',
-    status: 'Selesai',
-    link: 'https://journal2.ikopin.ac.id/index.php/dataenthusiast/article/view/8',
   },
   {
     title: 'Manufacturing Performance Dashboard (Power BI)',
